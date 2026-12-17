@@ -42,3 +42,28 @@ Return the number of servers&nbsp;that communicate with any other server.</p>
 	<li><code>1 &lt;= n &lt;= 250</code></li>
 	<li><code>grid[i][j] == 0 or 1</code></li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Matrix traversal + row/column frequencies
+First count the number of servers in every row and column. Then visit each server cell. It communicates if its row or column has another server. The implementation checks `rows[i] + cols[j] > 2`; the current server is included in both counts, so its contribution is counted twice.
+
+### Dry run
+For [[1,0],[1,1]]:
+- (0,0): row=1, col=2 → communicates.
+- (1,0): row=2, col=2 → communicates.
+- (1,1): row=2, col=1 → communicates.
+Answer = **3**.
+
+### Complexity
+- **Time:** O(mn), two matrix traversals.
+- **Auxiliary space:** O(m+n), row and column count arrays.
+
+### Edge cases
+One isolated server; multiple servers only in one row; multiple servers only in one column; isolated servers alongside communicating groups.
+
+### Takeaway
+Precompute row and column frequencies instead of repeatedly scanning rows and columns for every cell.
