@@ -48,3 +48,28 @@ For arr1[2]=8 we have:
 	<li><code>-1000 &lt;= arr1[i], arr2[j] &lt;= 1000</code></li>
 	<li><code>0 &lt;= d &lt;= 100</code></li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Nested loops + absolute difference
+For each x in arr1, compare it with every y in arr2. Count x only if every absolute difference |x-y| is strictly greater than d. If even one difference is <= d, x is disqualified.
+
+### Dry run
+For arr1=[4,5,8], arr2=[10,9,1,8], d=2:
+- 4: all differences exceed 2 → count.
+- 5: all differences exceed 2 → count.
+- 8: difference from 8 is 0 → do not count.
+Answer = **2**.
+
+### Complexity
+- **Time:** O(nm), every cross-array pair is checked.
+- **Auxiliary space:** O(1).
+
+### Edge cases
+d=0; negative values; one arr1 element close to multiple arr2 elements; values at exactly distance d (they disqualify because condition is <= d).
+
+### Possible optimization
+Sort arr2 and use binary search to find whether any value lies in [x-d, x+d]. This gives O(m log m + n log m), while the current code is the straightforward O(nm) method.
