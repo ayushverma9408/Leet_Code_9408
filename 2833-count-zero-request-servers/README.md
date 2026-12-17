@@ -42,3 +42,36 @@ For queries[1]: Only server with id 3 gets no request in the duration [2,4].
 	<li><code>1 &lt;= x &lt;= 10<sup>5</sup></code></li>
 	<li><code>x &lt;&nbsp;queries[i]&nbsp;&lt;= 10<sup>6</sup></code></li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Offline queries + sorting + sliding window
+Sort request logs by time. Sort query indices by query time while preserving their original positions. Maintain a sliding time window [q-x, q] over the sorted logs.
+
+- Move the right pointer while log time <= q, adding server IDs to frequency counts.
+- Move the left pointer while log time < q-x, removing expired logs.
+- Track how many distinct servers are active in the window.
+- The number of servers with zero requests is n-active.
+- Store the result at the original query index.
+
+The strict comparison on the left is important because the interval includes q-x.
+
+### Dry run
+For n=3, logs=[[1,3],[2,6],[1,5]], x=5:
+- Query q=10 → window [5,10] includes servers 1 and 2; zero-request servers = 1.
+- Query q=11 → window [6,11] includes server 2; zero-request servers = 2.
+Answer: **[1,2]**.
+
+### Complexity
+Let L be the number of logs and Q the number of queries.
+- **Time:** O(L log L + Q log Q + L + Q), due to sorting and one-pass pointer movement.
+- **Auxiliary space:** O(L+Q+n) for sorted logs, query indices, counts and answers.
+
+### Edge cases
+Logs exactly at q-x or q are included; multiple logs from the same server count as one active server; queries may be given in arbitrary order; a server can enter and later leave the active window.
+
+### Takeaway
+When many interval queries are asked over the same timestamped data, sorting the queries and maintaining a moving window can avoid independently scanning all logs for every query.
