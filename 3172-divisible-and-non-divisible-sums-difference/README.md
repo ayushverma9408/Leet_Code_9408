@@ -49,3 +49,33 @@ We return 0 - 15 = -15 as the answer.
 <ul>
 	<li><code>1 &lt;= n, m &lt;= 1000</code></li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Conditional iteration + arithmetic
+Iterate through every integer i from 1 to n:
+- If i is divisible by m, subtract it from the running answer.
+- Otherwise, add it.
+
+This directly computes (sum of non-divisible values) - (sum of divisible values).
+
+### Dry run
+For n=10, m=3:
+- Add 1, 2; subtract 3.
+- Add 4, 5; subtract 6.
+- Add 7, 8; subtract 9.
+- Add 10.
+Final result = 1+2-3+4+5-6+7+8-9+10 = **19**.
+
+### Complexity
+- **Time:** O(n), one pass through 1..n.
+- **Auxiliary space:** O(1).
+
+### Edge cases
+m=1 (every number is subtracted); m>n (every number is added); n divisible by m; smallest permitted inputs.
+
+### Takeaway
+A direct loop is often the clearest solution when the constraints are small. The answer can also be derived using arithmetic-series formulas if n is very large.
