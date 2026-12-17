@@ -54,3 +54,39 @@ Server 0 handled two requests, while servers 1 and 2 handled one request each. H
 	<li><code>1 &lt;= arrival[i], load[i] &lt;= 10<sup>9</sup></code></li>
 	<li><code>arrival</code> is <strong>strictly increasing</strong>.</li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Two heaps + cyclic allocation
+Maintain a min-heap of busy servers ordered by completion time and a min-heap of free-server turns ordered by the next eligible cyclic request index.
+
+For each request i:
+1. Release all busy servers with completion time <= arrival[i].
+2. Reinsert each released server using its next cyclic turn from i.
+3. If no server is free, drop the request.
+4. Otherwise choose the smallest free turn, assign the request, and record its completion time.
+5. Increment that server's handled count.
+
+The turn value can exceed k; modulo k recovers the server ID while preserving cyclic order.
+
+### Dry run
+For k=3, arrival=[1,2,3,4,5], load=[5,2,3,3,3]:
+- Request 0 → server 0, completes at 6.
+- Request 1 → server 1, completes at 4.
+- Request 2 → server 2, completes at 6.
+- Request 3 prefers server 0, but it is busy; server 1 is next available.
+- Request 4 arrives while all servers are busy and is dropped.
+Server 1 handles the most requests. Answer = **[1]**.
+
+### Complexity
+- **Time:** O((n+k) log k), heap operations for requests and server releases.
+- **Auxiliary space:** O(n+k) worst case for heaps and request counts.
+
+### Edge cases
+All servers busy; completion exactly at arrival time (server is available); cyclic wrap-around; ties for busiest server.
+
+### C++ compatibility
+The current source uses modern C++ features including the three-way comparison operator and ranges utilities. Use a C++20-or-newer compiler/library supporting those features.
