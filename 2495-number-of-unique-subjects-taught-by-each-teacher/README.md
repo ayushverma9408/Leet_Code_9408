@@ -54,3 +54,29 @@ Teacher 2:
   - They teach subject 3 in department 1.
   - They teach subject 4 in department 1.
 </pre>
+
+
+---
+
+## SQL solution walkthrough
+
+### Pattern: GROUP BY + COUNT(DISTINCT)
+
+`GROUP BY teacher_id` creates one group per teacher. `COUNT(DISTINCT subject_id)` counts each subject once within that teacher's group, even if the teacher teaches the same subject in multiple departments.
+
+```sql
+SELECT teacher_id,
+       COUNT(DISTINCT subject_id) AS cnt
+FROM Teacher
+GROUP BY teacher_id;
+```
+
+### Example reasoning
+Teacher 1 has rows for subject 2 in two departments and subject 3 in one department. Distinct subjects are {2,3}, so cnt=2. Teacher 2 has four distinct subjects, so cnt=4.
+
+### Complexity
+- **Logical work:** The database must group the table and identify distinct subject IDs per teacher.
+- **Space/time details:** Depend on the database execution plan and indexes; grouping and deduplication may require sorting or hashing.
+
+### Key takeaway
+Use `COUNT(DISTINCT column)` when repeated rows should contribute only once to an aggregate.
