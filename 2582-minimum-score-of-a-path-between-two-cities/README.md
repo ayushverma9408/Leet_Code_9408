@@ -43,3 +43,30 @@ It can be shown that no other path has less score.
 	<li>There are no repeated edges.</li>
 	<li>There is at least one path between <code>1</code> and <code>n</code>.</li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Graph traversal (BFS) + component-wide minimum edge
+The graph is undirected. Any road in the connected component containing city 1 can participate in a walk from city 1 to city n, because the problem permits revisiting cities and roads. Therefore, the answer is the minimum edge weight encountered while traversing that component.
+
+1. Build an adjacency list, adding each road in both directions.
+2. Run BFS from city 1.
+3. For every visited adjacency edge, update the minimum road weight.
+4. Visit each neighboring city once.
+
+### Dry run
+For n=4 and roads=[[1,2,9],[2,3,6],[2,4,5],[1,4,7]], BFS from city 1 reaches cities 2 and 4, then city 3. The minimum edge weight seen is **5**.
+
+### Complexity
+Let V=n and E=roads.length.
+- **Time:** O(V+E), building the graph and traversing it.
+- **Auxiliary space:** O(V+E), adjacency list, visited array and queue.
+
+### Edge cases
+The minimum-weight edge may not lie on a simple path that uses each city once; revisiting is allowed. The graph may have disconnected components outside the component containing city 1.
+
+### Takeaway
+Read the path definition carefully: because repeated roads and cities are allowed, the minimum score is the minimum edge in the source's connected component, not a shortest-path calculation.
