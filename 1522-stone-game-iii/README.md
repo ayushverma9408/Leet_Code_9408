@@ -45,3 +45,34 @@ Remember that both play optimally so here Alice will choose the scenario that ma
 	<li><code>1 &lt;= stoneValue.length &lt;= 5 * 10<sup>4</sup></code></li>
 	<li><code>-1000 &lt;= stoneValue[i] &lt;= 1000</code></li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Dynamic programming + optimal play
+Define dp(i) as the best score difference (current player minus opponent) starting at index i. If the current player takes t stones, the opponent then gets the best difference from i+t, so subtract that value from the current player's taken sum.
+
+```text
+dp(i) = max(
+  A[i] - dp(i+1),
+  A[i]+A[i+1] - dp(i+2),
+  A[i]+A[i+1]+A[i+2] - dp(i+3)
+)
+```
+
+Only legal takes are considered; dp(n)=0. The Python implementation memoizes each index with @cache.
+
+### Dry run
+For [1,2,3,7], the optimal first-player score difference is negative, so the second player wins. Output: **"Bob"**.
+
+### Complexity
+- **Time:** O(n), at most three transitions per memoized index.
+- **Auxiliary space:** O(n), cache and recursion stack.
+
+### Edge cases
+Negative stone values; fewer than three stones remaining; exact score tie; large n and recursion depth.
+
+### Takeaway
+For two-player optimal-play problems, maximizing score difference often avoids tracking both players' scores separately.
