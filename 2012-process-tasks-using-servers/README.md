@@ -50,3 +50,36 @@
 	<li><code>1 &lt;= n, m &lt;= 2 * 10<sup>5</sup></code></li>
 	<li><code>1 &lt;= servers[i], tasks[j] &lt;= 2 * 10<sup>5</sup></code></li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Two priority queues (scheduling)
+The implementation maintains:
+- **Idle min-heap:** (server weight, server index), so the lightest available server with the smallest index wins.
+- **Busy min-heap:** (finish time, server index), so the next server to become free is released first.
+
+For each task, advance the current time to at least its arrival index, release every server whose finish time is <= current time, and if no server is idle, jump directly to the earliest finish time. Assign the task to the top idle server and push its finish time into the busy heap.
+
+### Dry run
+For servers=[3,3,2], tasks=[1,2,3,2,1,2]:
+- Task 0 at t=0 → server 2 (weight 2), free at 1.
+- Task 1 at t=1 → server 2, free at 3.
+- Task 2 at t=2 → server 0, free at 5.
+- Task 3 at t=3 → server 2, free at 5.
+- Task 4 at t=4 → server 1, free at 5.
+- Task 5 at t=5 → server 2.
+Answer: **[2,2,0,2,1,2]**.
+
+### Complexity
+Let n be the number of servers and m the number of tasks.
+- **Time:** O((n+m) log n), heap insertions and removals.
+- **Auxiliary space:** O(n) for the two heaps, excluding the returned answer.
+
+### Edge cases
+No idle server at task arrival; several servers finish simultaneously; equal server weights (index breaks ties); tasks arriving while the queue is waiting.
+
+### Takeaway
+For scheduling with changing availability and a priority rule, separate the available and unavailable resources into two heaps.
