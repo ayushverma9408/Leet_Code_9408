@@ -31,7 +31,7 @@ The collection includes solutions in **C++, Python, and SQL**. Each problem fold
 |---|---:|
 | Problem folders | **29** |
 | C++ solutions | **17** |
-| Python solutions | **8** |
+| Python solutions | **9** |
 | SQL solutions | **2** |
 | Problem folders awaiting a solution file | **2** |
 | Languages | C++, Python, SQL |
