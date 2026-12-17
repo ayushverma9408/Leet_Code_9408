@@ -30,3 +30,24 @@
 	<li><code>2 &lt;= n &lt;= 10<sup>5</sup></code></li>
 	<li><code>0 &lt;= height[i] &lt;= 10<sup>4</sup></code></li>
 </ul>
+
+
+---
+
+## Solution walkthrough
+
+### Pattern: Two pointers
+Start with the widest container. At each step calculate (right-left) × min(height[left], height[right]), update the maximum, and move the pointer at the shorter line inward. Moving the taller boundary cannot improve the limiting height while width shrinks.
+
+### Dry run
+For [1,8,6,2,5,4,8,3,7]: (0,8) gives area 8; (1,8) gives 49; (1,7) gives 18; (1,6) gives 40. Maximum = **49**.
+
+### Complexity
+- **Time:** O(n), since each pointer moves inward at most n times combined.
+- **Auxiliary space:** O(1).
+
+### Edge cases
+Two lines; equal boundary heights; zero-height lines; optimum found before pointers meet.
+
+### Takeaway
+A two-pointer solution is possible when one can safely discard a candidate at each step. Here, discard the shorter boundary.
